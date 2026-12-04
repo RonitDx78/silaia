@@ -1,19 +1,20 @@
 "use client";
 import { useState, useEffect } from "react";
-import { MOCK_ORDERS, STAGE_ORDER, STAGE_LABELS } from "@/lib/data";
+import { ordersApi, customersApi, type Order, type Customer, STAGE_ORDER, STAGE_LABELS } from "@/lib/api";
 import { StageBadge, PriorityBadge } from "@/components/silaia/stage-badge";
-import { Plus, ArrowRight, Link as LinkIcon } from "lucide-react";
+import { NewOrderModal } from "@/components/silaia/new-order-modal";
+import { Plus, ArrowRight, Link as LinkIcon, Loader2 } from "lucide-react";
+
+const STAGE_LABELS_LOCAL = STAGE_LABELS;
+const STAGE_ORDER_LOCAL = [...STAGE_ORDER];
 
 function StageProgressBar({ current }: { current: string }) {
-  const idx = STAGE_ORDER.indexOf(current as never);
+  const idx = STAGE_ORDER_LOCAL.indexOf(current as Order["stage"]);
   return (
     <div className="flex items-center gap-0.5">
-      {STAGE_ORDER.slice(0, -1).map((stage, i) => (
-        <div
-          key={stage}
-          className={`h-1 flex-1 rounded-full transition-colors ${
-            i <= idx ? "bg-indigo-500" : "bg-gray-200"
-          }`}
+      {STAGE_ORDER_LOCAL.slice(0, -1).map((stage, i) => (
+        <div key={stage}
+          className={`h-1 flex-1 rounded-full transition-colors ${i <= idx ? "bg-indigo-500" : "bg-gray-200"}`}
         />
       ))}
     </div>
@@ -21,21 +22,67 @@ function StageProgressBar({ current }: { current: string }) {
 }
 
 export default function OrdersPage() {
+  const [orders, setOrders] = useState<Order[]>([]);
+  const [customers, setCustomers] = useState<Customer[]>([]);
+  const [loading, setLoading] = useState(true);
   const [now, setNow] = useState<Date | null>(null);
-  useEffect(() => { setNow(new Date()); }, []);
+  const [showModal, setShowModal] = useState(false);
+  const [stageFilter, setStageFilter] = useState("all");
 
-  const active = MOCK_ORDERS.filter(o => o.stage !== "delivered");
-  const delivered = MOCK_ORDERS.filter(o => o.stage === "delivered");
+  useEffect(() => {
+    setNow(new Date());
+    Promise.all([ordersApi.list(), customersApi.list()])
+      .then(([o, c]) => { setOrders(o); setCustomers(c); })
+      .finally(() => setLoading(false));
+  }, []);
+
+  function handleOrderCreated(order: Order) {
+    setOrders(prev => [order, ...prev]);
+    setShowModal(false);
+  }
+
+  async function handleStageUpdate(orderId: string, currentStage: string) {
+    const idx = STAGE_ORDER_LOCAL.indexOf(currentStage as Order["stage"]);
+    if (idx >= STAGE_ORDER_LOCAL.length - 1) return;
+    const nextStage = STAGE_ORDER_LOCAL[idx + 1] as Order["stage"];
+    try {
+      const updated = await ordersApi.updateStage(orderId, nextStage);
+      setOrders(prev => prev.map(o => o.id === orderId ? updated : o));
+    } catch { /* handled silently */ }
+  }
+
+  function copyTrackLink(orderId: string) {
+    const url = `${window.location.origin}/track/${orderId}`;
+    navigator.clipboard.writeText(url);
+  }
+
+  const filtered = stageFilter === "all" ? orders : orders.filter(o => o.stage === stageFilter);
+  const active = orders.filter(o => o.stage !== "delivered");
+  const delivered = orders.filter(o => o.stage === "delivered");
+
+  if (loading) {
+    return (
+      <div className="flex items-center justify-center h-64">
+        <Loader2 className="w-6 h-6 animate-spin text-indigo-500" />
+      </div>
+    );
+  }
 
   return (
     <div className="max-w-6xl mx-auto space-y-6">
-      {/* Header */}
+      {showModal && (
+        <NewOrderModal customers={customers} onClose={() => setShowModal(false)} onCreated={handleOrderCreated} />
+      )}
+
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-bold text-gray-900">Orders</h1>
           <p className="text-gray-500 mt-0.5">{active.length} active · {delivered.length} delivered</p>
         </div>
-        <button className="flex items-center gap-2 bg-indigo-600 text-white px-4 py-2.5 rounded-xl text-sm font-semibold hover:bg-indigo-700 transition-colors shadow-sm">
+        <button
+          onClick={() => setShowModal(true)}
+          className="flex items-center gap-2 bg-indigo-600 text-white px-4 py-2.5 rounded-xl text-sm font-semibold hover:bg-indigo-700 transition-colors shadow-sm"
+        >
           <Plus className="w-4 h-4" />
           New Order
         </button>
@@ -43,55 +90,54 @@ export default function OrdersPage() {
 
       {/* Stage filter tabs */}
       <div className="flex gap-2 overflow-x-auto pb-1">
-        {["all", ...STAGE_ORDER].map(s => (
-          <button
-            key={s}
+        {["all", ...STAGE_ORDER_LOCAL].map(s => (
+          <button key={s}
+            onClick={() => setStageFilter(s)}
             className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors ${
-              s === "all"
+              stageFilter === s
                 ? "bg-indigo-600 text-white"
                 : "bg-white text-gray-600 border border-gray-200 hover:border-indigo-300"
             }`}
           >
-            {s === "all" ? "All Orders" : STAGE_LABELS[s as keyof typeof STAGE_LABELS]}
+            {s === "all" ? "All Orders" : STAGE_LABELS_LOCAL[s]}
             {s !== "all" && (
-              <span className="ml-1.5 text-gray-400">
-                {MOCK_ORDERS.filter(o => o.stage === s).length}
+              <span className="ml-1.5 text-current opacity-60">
+                {orders.filter(o => o.stage === s).length}
               </span>
             )}
           </button>
         ))}
       </div>
 
+      {filtered.length === 0 && (
+        <div className="text-center py-16 text-gray-400">
+          <p className="text-sm">No orders yet. Create your first order!</p>
+        </div>
+      )}
+
       {/* Order Cards */}
       <div className="space-y-3">
-        {MOCK_ORDERS.map(order => {
-          const isOverdue = now && order.stage !== "delivered" && new Date(order.dueDate) < now;
+        {filtered.map(order => {
+          const isOverdue = now && order.stage !== "delivered" && new Date(order.due_date) < now;
           const balance = order.total - order.advance;
-
           return (
-            <div
-              key={order.id}
+            <div key={order.id}
               className={`bg-white rounded-2xl border shadow-sm p-6 hover:shadow-md transition-shadow ${
                 isOverdue ? "border-red-200" : "border-gray-100"
               }`}
             >
-              {/* Top */}
               <div className="flex items-start justify-between mb-4">
-                <div className="flex items-start gap-4">
-                  <div>
-                    <div className="flex items-center gap-2 mb-1">
-                      <span className="text-sm font-mono text-indigo-600 font-semibold">{order.id}</span>
-                      <StageBadge stage={order.stage} />
-                      <PriorityBadge priority={order.priority} />
-                      {isOverdue && (
-                        <span className="text-xs font-semibold text-red-600 bg-red-50 px-2 py-0.5 rounded-full">
-                          OVERDUE
-                        </span>
-                      )}
-                    </div>
-                    <h3 className="text-base font-semibold text-gray-900">{order.customerName}</h3>
-                    <p className="text-sm text-gray-500">{order.garmentType}</p>
+                <div>
+                  <div className="flex items-center gap-2 mb-1">
+                    <span className="text-sm font-mono text-indigo-600 font-semibold">{order.id}</span>
+                    <StageBadge stage={order.stage} />
+                    <PriorityBadge priority={order.priority} />
+                    {isOverdue && (
+                      <span className="text-xs font-semibold text-red-600 bg-red-50 px-2 py-0.5 rounded-full">OVERDUE</span>
+                    )}
                   </div>
+                  <h3 className="text-base font-semibold text-gray-900">{order.customer_name}</h3>
+                  <p className="text-sm text-gray-500">{order.garment_type}</p>
                 </div>
                 <div className="text-right">
                   <p className="text-lg font-bold text-gray-900">৳{order.total.toLocaleString()}</p>
@@ -99,30 +145,35 @@ export default function OrdersPage() {
                 </div>
               </div>
 
-              {/* Progress bar */}
               <div className="mb-3">
                 <StageProgressBar current={order.stage} />
               </div>
 
-              {/* Footer */}
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-4 text-sm text-gray-500">
-                  {order.tailorAssigned && (
-                    <span>✂️ {order.tailorAssigned}</span>
-                  )}
+                  {order.tailor_assigned && <span>✂️ {order.tailor_assigned}</span>}
                   <span className={isOverdue ? "text-red-600 font-semibold" : ""}>
-                    Due: {new Date(order.dueDate).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}
+                    Due: {new Date(order.due_date).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}
                   </span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <button className="flex items-center gap-1.5 text-xs text-gray-500 bg-gray-100 px-3 py-1.5 rounded-lg hover:bg-gray-200 transition-colors">
+                  <button
+                    onClick={() => copyTrackLink(order.id)}
+                    className="flex items-center gap-1.5 text-xs text-gray-500 bg-gray-100 px-3 py-1.5 rounded-lg hover:bg-gray-200 transition-colors"
+                    title="Copy tracking link"
+                  >
                     <LinkIcon className="w-3 h-3" />
                     Track Link
                   </button>
-                  <button className="flex items-center gap-1.5 text-xs text-indigo-600 bg-indigo-50 px-3 py-1.5 rounded-lg hover:bg-indigo-100 transition-colors font-semibold">
-                    Update Stage
-                    <ArrowRight className="w-3 h-3" />
-                  </button>
+                  {order.stage !== "delivered" && (
+                    <button
+                      onClick={() => handleStageUpdate(order.id, order.stage)}
+                      className="flex items-center gap-1.5 text-xs text-indigo-600 bg-indigo-50 px-3 py-1.5 rounded-lg hover:bg-indigo-100 transition-colors font-semibold"
+                    >
+                      Next Stage
+                      <ArrowRight className="w-3 h-3" />
+                    </button>
+                  )}
                 </div>
               </div>
             </div>

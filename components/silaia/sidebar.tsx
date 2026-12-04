@@ -1,11 +1,12 @@
 "use client";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import {
   LayoutDashboard, Users, ShoppingBag, BarChart3,
-  Scissors, Package, Settings, Zap,
+  Scissors, Package, Settings, Zap, LogOut,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useAuth } from "@/lib/auth-context";
 
 const NAV = [
   { label: "Dashboard",  href: "/dashboard",  icon: LayoutDashboard },
@@ -18,15 +19,30 @@ const NAV = [
 
 export function Sidebar() {
   const path = usePathname();
+  const { shopName, userName, logout } = useAuth();
+  const router = useRouter();
+
+  function handleLogout() {
+    logout();
+    router.push("/login");
+  }
 
   return (
     <aside className="fixed inset-y-0 left-0 z-50 w-60 bg-white border-r border-gray-100 flex flex-col">
-      {/* Logo */}
-      <div className="flex items-center gap-2.5 px-6 py-5 border-b border-gray-100">
-        <div className="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center">
-          <Scissors className="w-4 h-4 text-white" />
+      {/* Logo + shop name */}
+      <div className="px-5 py-5 border-b border-gray-100">
+        <div className="flex items-center gap-2.5 mb-3">
+          <div className="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center">
+            <Scissors className="w-4 h-4 text-white" />
+          </div>
+          <span className="text-lg font-bold tracking-tight text-gray-900">Silaia</span>
         </div>
-        <span className="text-lg font-bold tracking-tight text-gray-900">Silaia</span>
+        {shopName && (
+          <div>
+            <p className="text-xs font-semibold text-gray-900 truncate">{shopName}</p>
+            {userName && <p className="text-xs text-gray-400 truncate">{userName}</p>}
+          </div>
+        )}
       </div>
 
       {/* Nav */}
@@ -52,7 +68,7 @@ export function Sidebar() {
       </nav>
 
       {/* Eid Mode Banner */}
-      <div className="mx-3 mb-4 p-3 rounded-xl bg-gradient-to-br from-indigo-50 to-purple-50 border border-indigo-100">
+      <div className="mx-3 mb-3 p-3 rounded-xl bg-gradient-to-br from-indigo-50 to-purple-50 border border-indigo-100">
         <div className="flex items-center gap-2 mb-1">
           <Zap className="w-3.5 h-3.5 text-indigo-600" />
           <span className="text-xs font-semibold text-indigo-700">Eid Rush Mode</span>
@@ -62,6 +78,15 @@ export function Sidebar() {
           Activate
         </button>
       </div>
+
+      {/* Logout */}
+      <button
+        onClick={handleLogout}
+        className="mx-3 mb-4 flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-500 hover:bg-red-50 hover:text-red-600 transition-colors"
+      >
+        <LogOut className="w-4 h-4" />
+        Sign out
+      </button>
     </aside>
   );
 }
