@@ -1,6 +1,6 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
-export const API_URL = "http://localhost:8001"; // change to production URL after deploy
+export const API_URL = process.env.EXPO_PUBLIC_API_URL ?? "http://localhost:8001";
 
 export type OrderStage = "received"|"cutting"|"stitching"|"finishing"|"trial"|"ready"|"delivered";
 export type Priority = "normal"|"urgent"|"vip";

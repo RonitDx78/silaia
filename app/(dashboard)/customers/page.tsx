@@ -1,6 +1,7 @@
 "use client";
 import { useState, useEffect } from "react";
 import { customersApi, type Customer } from "@/lib/api";
+import { generateDNACard } from "@/lib/dna-card";
 import { NewCustomerModal } from "@/components/silaia/new-customer-modal";
 import { Search, Plus, Download, Phone, ShoppingBag, Ruler, Loader2 } from "lucide-react";
 
@@ -9,6 +10,16 @@ export default function CustomersPage() {
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
   const [showModal, setShowModal] = useState(false);
+  const [generatingCard, setGeneratingCard] = useState<string | null>(null);
+
+  async function handleDNACard(customer: Customer) {
+    setGeneratingCard(customer.id);
+    try {
+      await generateDNACard(customer, window.location.origin);
+    } finally {
+      setGeneratingCard(null);
+    }
+  }
 
   useEffect(() => {
     customersApi.list().then(setCustomers).finally(() => setLoading(false));
@@ -80,8 +91,14 @@ export default function CustomersPage() {
                   </div>
                 </div>
               </div>
-              <button className="flex items-center gap-1.5 text-xs text-indigo-600 font-semibold bg-indigo-50 px-2.5 py-1.5 rounded-lg hover:bg-indigo-100 transition-colors">
-                <Download className="w-3 h-3" />
+              <button
+                onClick={() => handleDNACard(customer)}
+                disabled={generatingCard === customer.id}
+                className="flex items-center gap-1.5 text-xs text-indigo-600 font-semibold bg-indigo-50 px-2.5 py-1.5 rounded-lg hover:bg-indigo-100 transition-colors disabled:opacity-50"
+              >
+                {generatingCard === customer.id
+                  ? <Loader2 className="w-3 h-3 animate-spin" />
+                  : <Download className="w-3 h-3" />}
                 DNA Card
               </button>
             </div>
