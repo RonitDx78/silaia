@@ -39,6 +39,12 @@ export interface Customer {
   notes: string; total_orders: number; total_spent: number; created_at: string;
 }
 
+export interface CustomerCard {
+  id: string; name: string;
+  measurements: Record<string, number>;
+  notes: string; shop_name: string;
+}
+
 export interface Order {
   id: string; customer_id: string; customer_name: string; garment_type: string;
   stage: OrderStage; priority: Priority; advance: number; total: number;
@@ -82,6 +88,8 @@ export const customersApi = {
 
   update: (id: string, body: Partial<Pick<Customer, "name" | "phone" | "measurements" | "notes">>) =>
     request<Customer>(`/customers/${id}`, { method: "PATCH", body: JSON.stringify(body) }),
+
+  cardPublic: (id: string) => request<CustomerCard>(`/customers/card/${id}`),
 
   delete: (id: string) => request<void>(`/customers/${id}`, { method: "DELETE" }),
 };

@@ -75,8 +75,8 @@ export async function generateDNACard(customer: Customer, baseUrl: string): Prom
   }
 
   // ── QR code ──────────────────────────────────────────────────
-  const trackUrl = `${baseUrl}/track/${customer.id}`;
-  const qrDataUrl = await QRCode.toDataURL(trackUrl, { width: 256, margin: 1 });
+  const cardUrl = `${baseUrl}/card/${customer.id}`;
+  const qrDataUrl = await QRCode.toDataURL(cardUrl, { width: 256, margin: 1 });
 
   const qrSize = 32;
   const qrX = W - qrSize - 10;

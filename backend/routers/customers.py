@@ -28,6 +28,23 @@ def create_customer(
     return customer
 
 
+@router.get("/card/{customer_id}", response_model=schemas.CustomerCardOut)
+def get_customer_card_public(customer_id: str, db: Session = Depends(get_db)):
+    """Public endpoint — no auth. Backs the digital DNA card QR code."""
+    customer = db.query(models.Customer).filter(
+        models.Customer.id == customer_id,
+    ).first()
+    if not customer:
+        raise HTTPException(status_code=404, detail="Card not found")
+    return schemas.CustomerCardOut(
+        id=customer.id,
+        name=customer.name,
+        measurements=customer.measurements or {},
+        notes=customer.notes or "",
+        shop_name=customer.shop.name,
+    )
+
+
 @router.get("/{customer_id}", response_model=schemas.CustomerOut)
 def get_customer(
     customer_id: str,

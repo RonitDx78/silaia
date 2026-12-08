@@ -52,6 +52,15 @@ class CustomerOut(BaseModel):
         from_attributes = True
 
 
+class CustomerCardOut(BaseModel):
+    """Public, minimal view behind the DNA card QR — no phone or financials."""
+    id: str
+    name: str
+    measurements: dict
+    notes: str
+    shop_name: str
+
+
 # ── Order ─────────────────────────────────────────────────────────────────────
 
 class OrderCreate(BaseModel):
