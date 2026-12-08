@@ -9,6 +9,7 @@ interface AuthState {
   isLoading: boolean;
   login: (email: string, password: string) => Promise<void>;
   register: (shopName: string, name: string, email: string, password: string) => Promise<void>;
+  setActiveShop: (shopName: string) => void;
   logout: () => void;
 }
 
@@ -47,6 +48,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     persist(data);
   }
 
+  function setActiveShop(name: string) {
+    localStorage.setItem("silaia_shop", name);
+    setShopName(name);
+  }
+
   function logout() {
     localStorage.removeItem("silaia_token");
     localStorage.removeItem("silaia_shop");
@@ -55,7 +61,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }
 
   return (
-    <AuthContext.Provider value={{ token, shopName, userName, isLoading, login, register, logout }}>
+    <AuthContext.Provider value={{ token, shopName, userName, isLoading, login, register, setActiveShop, logout }}>
       {children}
     </AuthContext.Provider>
   );

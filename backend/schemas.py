@@ -24,6 +24,22 @@ class Token(BaseModel):
     user_name: str
 
 
+class ShopBranchCreate(BaseModel):
+    name: str
+    phone: str | None = None
+    address: str | None = None
+
+
+class ShopBranchOut(BaseModel):
+    id: str
+    name: str
+    phone: str | None = None
+    address: str | None = None
+    is_active: bool
+    customer_count: int
+    order_count: int
+
+
 # ── Customer ──────────────────────────────────────────────────────────────────
 
 class CustomerCreate(BaseModel):

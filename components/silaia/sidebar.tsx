@@ -7,6 +7,7 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/lib/auth-context";
+import { ShopSwitcher } from "./shop-switcher";
 
 const NAV = [
   { label: "Dashboard",  bn: "ড্যাশবোর্ড",  href: "/dashboard",  icon: LayoutDashboard },
@@ -19,7 +20,7 @@ const NAV = [
 
 export function Sidebar() {
   const path = usePathname();
-  const { shopName, userName, logout } = useAuth();
+  const { logout } = useAuth();
   const router = useRouter();
 
   function handleLogout() {
@@ -30,21 +31,16 @@ export function Sidebar() {
   return (
     <aside className="fixed inset-y-0 left-0 z-50 w-60 bg-white border-r border-gray-100 flex flex-col">
       <div className="h-1 flag-stripe" />
-      {/* Logo + shop name */}
-      <div className="px-5 py-5 border-b border-gray-100">
-        <div className="flex items-center gap-2.5 mb-3">
+      {/* Logo + store switcher */}
+      <div className="px-4 py-5 border-b border-gray-100">
+        <div className="flex items-center gap-2.5 mb-3 px-1">
           <div className="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center">
             <Scissors className="w-4 h-4 text-white" />
           </div>
           <span className="text-lg font-bold tracking-tight text-gray-900">Silaia</span>
           <span className="font-bengali text-xs text-gray-400">সিলাইয়া</span>
         </div>
-        {shopName && (
-          <div>
-            <p className="text-xs font-semibold text-gray-900 truncate">{shopName}</p>
-            {userName && <p className="text-xs text-gray-400 truncate">{userName}</p>}
-          </div>
-        )}
+        <ShopSwitcher />
       </div>
 
       {/* Nav */}

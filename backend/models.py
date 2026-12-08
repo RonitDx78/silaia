@@ -33,9 +33,11 @@ class Shop(Base):
     name = Column(String, nullable=False)
     phone = Column(String)
     address = Column(String)
+    # The user who owns this store. One owner can run multiple stores/branches.
+    owner_id = Column(String, ForeignKey("users.id"), nullable=True)
     created_at = Column(DateTime, default=lambda: datetime.now(timezone.utc))
 
-    users = relationship("User", back_populates="shop")
+    users = relationship("User", back_populates="shop", foreign_keys="User.shop_id")
     customers = relationship("Customer", back_populates="shop")
     orders = relationship("Order", back_populates="shop")
     inventory = relationship("FabricItem", back_populates="shop")
@@ -52,7 +54,7 @@ class User(Base):
     is_active = Column(Boolean, default=True)
     created_at = Column(DateTime, default=lambda: datetime.now(timezone.utc))
 
-    shop = relationship("Shop", back_populates="users")
+    shop = relationship("Shop", back_populates="users", foreign_keys=[shop_id])
 
 
 class Customer(Base):

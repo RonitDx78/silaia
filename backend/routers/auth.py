@@ -22,6 +22,10 @@ def register(body: schemas.ShopCreate, db: Session = Depends(get_db)):
         hashed_password=auth_utils.hash_password(body.password),
     )
     db.add(user)
+    db.flush()
+
+    # The registering user owns their first store.
+    shop.owner_id = user.id
     db.commit()
     db.refresh(user)
 

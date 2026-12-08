@@ -68,6 +68,11 @@ export interface AnalyticsSummary {
 
 export interface AuthToken { access_token: string; shop_id: string; shop_name: string; user_name: string; }
 
+export interface ShopBranch {
+  id: string; name: string; phone: string | null; address: string | null;
+  is_active: boolean; customer_count: number; order_count: number;
+}
+
 // ── Auth ──────────────────────────────────────────────────────────────────────
 
 export const authApi = {
@@ -130,4 +135,15 @@ export const inventoryApi = {
 
 export const analyticsApi = {
   summary: () => request<AnalyticsSummary>("/analytics/summary"),
+};
+
+// ── Shops (multi-store) ─────────────────────────────────────────────────────────
+
+export const shopsApi = {
+  list: () => request<ShopBranch[]>("/shops"),
+
+  create: (body: { name: string; phone?: string; address?: string }) =>
+    request<ShopBranch>("/shops", { method: "POST", body: JSON.stringify(body) }),
+
+  activate: (id: string) => request<ShopBranch>(`/shops/${id}/activate`, { method: "POST" }),
 };
