@@ -9,12 +9,12 @@ import { cn } from "@/lib/utils";
 import { useAuth } from "@/lib/auth-context";
 
 const NAV = [
-  { label: "Dashboard",  href: "/dashboard",  icon: LayoutDashboard },
-  { label: "Customers",  href: "/customers",  icon: Users },
-  { label: "Orders",     href: "/orders",     icon: ShoppingBag },
-  { label: "Inventory",  href: "/inventory",  icon: Package },
-  { label: "Analytics",  href: "/analytics",  icon: BarChart3 },
-  { label: "Settings",   href: "/settings",   icon: Settings },
+  { label: "Dashboard",  bn: "ড্যাশবোর্ড",  href: "/dashboard",  icon: LayoutDashboard },
+  { label: "Customers",  bn: "গ্রাহক",       href: "/customers",  icon: Users },
+  { label: "Orders",     bn: "অর্ডার",       href: "/orders",     icon: ShoppingBag },
+  { label: "Inventory",  bn: "স্টক",         href: "/inventory",  icon: Package },
+  { label: "Analytics",  bn: "হিসাব",        href: "/analytics",  icon: BarChart3 },
+  { label: "Settings",   bn: "সেটিংস",       href: "/settings",   icon: Settings },
 ];
 
 export function Sidebar() {
@@ -29,6 +29,7 @@ export function Sidebar() {
 
   return (
     <aside className="fixed inset-y-0 left-0 z-50 w-60 bg-white border-r border-gray-100 flex flex-col">
+      <div className="h-1 flag-stripe" />
       {/* Logo + shop name */}
       <div className="px-5 py-5 border-b border-gray-100">
         <div className="flex items-center gap-2.5 mb-3">
@@ -36,6 +37,7 @@ export function Sidebar() {
             <Scissors className="w-4 h-4 text-white" />
           </div>
           <span className="text-lg font-bold tracking-tight text-gray-900">Silaia</span>
+          <span className="font-bengali text-xs text-gray-400">সিলাইয়া</span>
         </div>
         {shopName && (
           <div>
@@ -47,7 +49,7 @@ export function Sidebar() {
 
       {/* Nav */}
       <nav className="flex-1 px-3 py-4 space-y-0.5">
-        {NAV.map(({ label, href, icon: Icon }) => {
+        {NAV.map(({ label, bn, href, icon: Icon }) => {
           const active = path.startsWith(href);
           return (
             <Link
@@ -60,8 +62,11 @@ export function Sidebar() {
                   : "text-gray-600 hover:bg-gray-50 hover:text-gray-900"
               )}
             >
-              <Icon className={cn("w-4 h-4", active ? "text-indigo-600" : "text-gray-400")} />
-              {label}
+              <Icon className={cn("w-4 h-4 shrink-0", active ? "text-indigo-600" : "text-gray-400")} />
+              <span className="flex items-baseline gap-1.5">
+                {label}
+                <span className={cn("font-bengali text-xs", active ? "text-indigo-400" : "text-gray-300")}>{bn}</span>
+              </span>
             </Link>
           );
         })}

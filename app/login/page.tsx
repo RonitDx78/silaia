@@ -1,7 +1,8 @@
 "use client";
 import { useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Scissors } from "lucide-react";
+import { Scissors, QrCode, Ruler, MessageCircle, Check } from "lucide-react";
 import { useAuth } from "@/lib/auth-context";
 
 type Mode = "login" | "register";
@@ -36,21 +37,68 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-white to-purple-50 flex items-center justify-center p-4">
+    <div className="min-h-screen lg:grid lg:grid-cols-2">
+      {/* Brand panel (desktop) */}
+      <div className="relative hidden lg:flex flex-col justify-between bg-gradient-to-br from-indigo-700 via-indigo-600 to-purple-700 text-white p-12 overflow-hidden">
+        <div className="absolute inset-0 motif-jamdani opacity-60" />
+        <div className="absolute -top-20 -right-20 w-80 h-80 bg-white/10 rounded-full blur-3xl" />
+        <div className="relative">
+          <Link href="/" className="inline-flex items-center gap-2.5">
+            <div className="w-10 h-10 rounded-xl bg-white/15 backdrop-blur flex items-center justify-center">
+              <Scissors className="w-5 h-5 text-white" />
+            </div>
+            <span className="text-2xl font-bold">Silaia</span>
+            <span className="font-bengali text-indigo-200">সিলাইয়া</span>
+          </Link>
+        </div>
+        <div className="relative">
+          <h2 className="text-4xl font-bold leading-tight">The complete toolkit<br />for your tailoring shop.</h2>
+          <p className="font-bengali text-xl text-indigo-100 mt-3">আপনার দর্জি দোকানের সম্পূর্ণ সমাধান</p>
+          <ul className="mt-8 space-y-4">
+            {[
+              { icon: QrCode, en: "Measurement DNA Cards", bn: "মাপের কার্ড" },
+              { icon: Ruler, en: "Live order tracking", bn: "অর্ডার ট্র্যাকিং" },
+              { icon: MessageCircle, en: "WhatsApp customer alerts", bn: "হোয়াটসঅ্যাপ নোটিফিকেশন" },
+            ].map(({ icon: Icon, en, bn }) => (
+              <li key={en} className="flex items-center gap-3">
+                <span className="w-9 h-9 rounded-xl bg-white/15 backdrop-blur flex items-center justify-center shrink-0">
+                  <Icon className="w-5 h-5 text-white" />
+                </span>
+                <span>
+                  <span className="block font-semibold">{en}</span>
+                  <span className="block font-bengali text-sm text-indigo-200">{bn}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="relative text-sm text-indigo-200/80">Built for Bangladesh&apos;s tailoring shops 🇧🇩</div>
+      </div>
+
+      {/* Form panel */}
+      <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-white to-purple-50 flex items-center justify-center p-4">
       <div className="w-full max-w-md">
-        {/* Logo */}
-        <div className="text-center mb-8">
-          <div className="inline-flex items-center gap-2.5 mb-3">
+        {/* Logo (mobile) */}
+        <div className="text-center mb-8 lg:hidden">
+          <Link href="/" className="inline-flex items-center gap-2.5 mb-3">
             <div className="w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center">
               <Scissors className="w-5 h-5 text-white" />
             </div>
             <span className="text-2xl font-bold text-gray-900">Silaia</span>
-          </div>
-          <p className="text-gray-500 text-sm">Every stitch. Tracked.</p>
+          </Link>
+          <p className="font-bengali text-gray-500 text-sm">প্রতিটি সেলাই, ট্র্যাক করা</p>
         </div>
 
         {/* Card */}
         <div className="bg-white rounded-3xl border border-gray-100 shadow-xl p-8">
+          <div className="hidden lg:block mb-6">
+            <h1 className="text-2xl font-bold text-gray-900">
+              {mode === "login" ? "Welcome back" : "Create your shop"}
+            </h1>
+            <p className="font-bengali text-sm text-gray-500 mt-1">
+              {mode === "login" ? "আবার স্বাগতম" : "আপনার দোকান তৈরি করুন"}
+            </p>
+          </div>
           {/* Tabs */}
           <div className="flex gap-1 p-1 bg-gray-100 rounded-xl mb-6">
             {(["login", "register"] as Mode[]).map(m => (
@@ -112,16 +160,20 @@ export default function LoginPage() {
 
             <button
               type="submit" disabled={loading}
-              className="w-full py-3 bg-indigo-600 text-white rounded-xl font-semibold text-sm hover:bg-indigo-700 transition-colors disabled:opacity-60"
+              className="w-full py-3 bg-indigo-600 text-white rounded-xl font-semibold text-sm hover:bg-indigo-700 transition-colors disabled:opacity-60 shadow-sm shadow-indigo-200"
             >
               {loading ? "Please wait…" : mode === "login" ? "Sign in" : "Create my shop"}
             </button>
           </form>
+
+          <div className="mt-6 h-1 rounded-full flag-stripe opacity-80" />
         </div>
 
         <p className="text-center text-xs text-gray-400 mt-6">
           Built for Bangladeshi tailoring shops 🇧🇩
+          <Link href="/" className="block mt-1 text-indigo-500 hover:underline">← Back to home</Link>
         </p>
+      </div>
       </div>
     </div>
   );

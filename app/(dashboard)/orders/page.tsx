@@ -3,7 +3,9 @@ import { useState, useEffect } from "react";
 import { ordersApi, customersApi, type Order, type Customer, STAGE_ORDER, STAGE_LABELS } from "@/lib/api";
 import { StageBadge, PriorityBadge } from "@/components/silaia/stage-badge";
 import { NewOrderModal } from "@/components/silaia/new-order-modal";
-import { Plus, ArrowRight, Link as LinkIcon, Loader2 } from "lucide-react";
+import { useAuth } from "@/lib/auth-context";
+import { buildMessage, whatsAppUrl } from "@/lib/whatsapp";
+import { Plus, ArrowRight, Link as LinkIcon, Loader2, MessageCircle } from "lucide-react";
 
 const STAGE_LABELS_LOCAL = STAGE_LABELS;
 const STAGE_ORDER_LOCAL = [...STAGE_ORDER];
@@ -28,6 +30,7 @@ export default function OrdersPage() {
   const [now, setNow] = useState<Date | null>(null);
   const [showModal, setShowModal] = useState(false);
   const [stageFilter, setStageFilter] = useState("all");
+  const { shopName } = useAuth();
 
   useEffect(() => {
     setNow(new Date());
@@ -54,6 +57,14 @@ export default function OrdersPage() {
   function copyTrackLink(orderId: string) {
     const url = `${window.location.origin}/track/${orderId}`;
     navigator.clipboard.writeText(url);
+  }
+
+  function notifyOnWhatsApp(order: Order) {
+    const customer = customers.find(c => c.id === order.customer_id);
+    if (!customer?.phone) return;
+    const trackUrl = `${window.location.origin}/track/${order.id}`;
+    const message = buildMessage(order, shopName ?? "আপনার দোকান", trackUrl);
+    window.open(whatsAppUrl(customer.phone, message), "_blank");
   }
 
   const filtered = stageFilter === "all" ? orders : orders.filter(o => o.stage === stageFilter);
@@ -157,6 +168,18 @@ export default function OrdersPage() {
                   </span>
                 </div>
                 <div className="flex items-center gap-2">
+                  <button
+                    onClick={() => notifyOnWhatsApp(order)}
+                    className={`flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-lg transition-colors font-semibold ${
+                      order.stage === "ready"
+                        ? "text-white bg-emerald-600 hover:bg-emerald-700 animate-pulse-glow"
+                        : "text-emerald-700 bg-emerald-50 hover:bg-emerald-100"
+                    }`}
+                    title="Send a WhatsApp update to the customer"
+                  >
+                    <MessageCircle className="w-3 h-3" />
+                    {order.stage === "ready" ? "Notify — Ready!" : "WhatsApp"}
+                  </button>
                   <button
                     onClick={() => copyTrackLink(order.id)}
                     className="flex items-center gap-1.5 text-xs text-gray-500 bg-gray-100 px-3 py-1.5 rounded-lg hover:bg-gray-200 transition-colors"

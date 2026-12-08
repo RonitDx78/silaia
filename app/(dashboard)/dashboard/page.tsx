@@ -2,7 +2,14 @@
 import { useState, useEffect } from "react";
 import { analyticsApi, ordersApi, type Order, type AnalyticsSummary, STAGE_LABELS } from "@/lib/api";
 import { StageBadge, PriorityBadge } from "@/components/silaia/stage-badge";
-import { TrendingUp, Users, ShoppingBag, Clock, AlertCircle, CheckCircle2, Loader2 } from "lucide-react";
+import { useAuth } from "@/lib/auth-context";
+import { TrendingUp, Users, ShoppingBag, AlertCircle, CheckCircle2, Loader2 } from "lucide-react";
+
+function greeting(hour: number): { en: string; bn: string } {
+  if (hour < 12) return { en: "Good morning", bn: "শুভ সকাল" };
+  if (hour < 17) return { en: "Good afternoon", bn: "শুভ অপরাহ্ন" };
+  return { en: "Good evening", bn: "শুভ সন্ধ্যা" };
+}
 
 function StatCard({ label, value, sub, icon: Icon, color }: {
   label: string; value: string; sub: string;
@@ -27,6 +34,7 @@ export default function DashboardPage() {
   const [recentOrders, setRecentOrders] = useState<Order[]>([]);
   const [loading, setLoading] = useState(true);
   const [now, setNow] = useState<Date | null>(null);
+  const { shopName } = useAuth();
 
   useEffect(() => {
     setNow(new Date());
@@ -52,11 +60,18 @@ export default function DashboardPage() {
   const readyCount = summary.orders_by_stage["ready"] ?? 0;
   const urgentCount = Object.values(recentOrders).filter(o => o.priority === "urgent" || o.priority === "vip").length;
 
+  const g = greeting(now ? now.getHours() : 9);
+
   return (
     <div className="max-w-6xl mx-auto space-y-8">
-      <div>
-        <h1 className="text-2xl font-bold text-gray-900">Good morning 👋</h1>
-        <p className="text-gray-500 mt-1">Here&apos;s what&apos;s happening at your shop today.</p>
+      <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-indigo-600 to-purple-700 text-white px-6 py-6">
+        <div className="absolute inset-0 motif-jamdani opacity-50" />
+        <div className="relative">
+          <p className="font-bengali text-indigo-200 text-sm">{g.bn} 👋</p>
+          <h1 className="text-2xl font-bold">{g.en}{shopName ? `, ${shopName}` : ""}</h1>
+          <p className="text-indigo-100/90 mt-1 text-sm">Here&apos;s what&apos;s happening at your shop today.</p>
+        </div>
+        <div className="absolute bottom-0 left-0 right-0 h-1 flag-stripe" />
       </div>
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
