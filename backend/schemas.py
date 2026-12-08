@@ -112,6 +112,13 @@ class OrderOut(BaseModel):
         from_attributes = True
 
 
+class OrderTrackOut(OrderOut):
+    """Public order-tracking view: adds the shop's identity so the customer
+    sees which tailor they're tracking with and can call a real number."""
+    shop_name: str
+    shop_phone: Optional[str] = None
+
+
 # ── Inventory ─────────────────────────────────────────────────────────────────
 
 class FabricCreate(BaseModel):

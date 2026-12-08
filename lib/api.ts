@@ -54,6 +54,8 @@ export interface Order {
 
 export interface StageEntry { stage: OrderStage; timestamp: string; note: string; }
 
+export interface TrackedOrder extends Order { shop_name: string; shop_phone: string | null; }
+
 export interface FabricItem {
   id: number; name: string; fabric_type: string; color: string; supplier: string;
   cost_per_yard: number; stock_yards: number; low_stock_threshold: number; is_low: boolean; created_at: string;
@@ -109,7 +111,7 @@ export const ordersApi = {
     advance?: number; total: number; due_date: string; tailor_assigned?: string; notes?: string;
   }) => request<Order>("/orders", { method: "POST", body: JSON.stringify(body) }),
 
-  trackPublic: (id: string) => request<Order>(`/orders/track/${id}`),
+  trackPublic: (id: string) => request<TrackedOrder>(`/orders/track/${id}`),
 
   updateStage: (id: string, stage: OrderStage, note?: string) =>
     request<Order>(`/orders/${id}/stage`, { method: "PATCH", body: JSON.stringify({ stage, note }) }),

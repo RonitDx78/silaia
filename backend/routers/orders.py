@@ -63,13 +63,21 @@ def get_order(
     return order
 
 
-@router.get("/track/{order_id}", response_model=schemas.OrderOut)
+@router.get("/track/{order_id}", response_model=schemas.OrderTrackOut)
 def track_order_public(order_id: str, db: Session = Depends(get_db)):
-    """Public endpoint — no auth required. Used by the customer tracking page."""
+    """Public endpoint — no auth required. Used by the customer tracking page.
+    Includes the shop's name and phone so the customer knows who they're
+    tracking with and can reach the right shop."""
     order = db.query(models.Order).filter(models.Order.id == order_id).first()
     if not order:
         raise HTTPException(status_code=404, detail="Order not found")
-    return order
+    shop = db.query(models.Shop).filter(models.Shop.id == order.shop_id).first()
+    base = schemas.OrderOut.model_validate(order).model_dump()
+    return schemas.OrderTrackOut(
+        **base,
+        shop_name=shop.name if shop else "",
+        shop_phone=shop.phone if shop else None,
+    )
 
 
 @router.patch("/{order_id}/stage", response_model=schemas.OrderOut)

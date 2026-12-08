@@ -222,7 +222,8 @@ export default function Home() {
           <div className="relative">
             <div className="absolute inset-0 bg-gradient-to-br from-indigo-200 to-purple-200 rounded-3xl blur-2xl opacity-50" />
             <div className="relative bg-white rounded-3xl border border-gray-100 shadow-2xl overflow-hidden rotate-1 hover:rotate-0 transition-transform">
-              <div className="bg-gradient-to-br from-indigo-600 to-purple-700 p-6 text-white relative motif-jamdani">
+              <div className="bg-gradient-to-br from-indigo-600 to-purple-700 p-6 text-white relative overflow-hidden">
+                <div className="absolute inset-0 motif-jamdani opacity-50 pointer-events-none" />
                 <div className="flex items-center justify-between relative">
                   <div className="flex items-center gap-2">
                     <Scissors className="w-5 h-5" />
