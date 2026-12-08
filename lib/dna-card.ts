@@ -92,7 +92,7 @@ export async function generateDNACard(customer: Customer, baseUrl: string): Prom
   doc.text("Scan to track", qrX + qrSize / 2, qrY + qrSize + 4, { align: "center" });
 
   // ── Measurements section ──────────────────────────────────────
-  const measY = 72;
+  const measY = 80;
   setFill(doc, INDIGO);
   doc.rect(0, measY, W, 7, "F");
   doc.setFont("helvetica", "bold");
