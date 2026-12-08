@@ -52,7 +52,7 @@ export default function DashboardPage() {
   if (loading || !summary) {
     return (
       <div className="flex items-center justify-center h-64">
-        <Loader2 className="w-6 h-6 animate-spin text-indigo-500" />
+        <Loader2 className="w-6 h-6 animate-spin text-emerald-500" />
       </div>
     );
   }
@@ -64,21 +64,21 @@ export default function DashboardPage() {
 
   return (
     <div className="max-w-6xl mx-auto space-y-8">
-      <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-indigo-600 to-purple-700 text-white px-6 py-6">
+      <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-700 text-white px-6 py-6">
         <div className="absolute inset-0 motif-jamdani opacity-50" />
         <div className="relative">
-          <p className="font-bengali text-indigo-200 text-sm">{g.bn} 👋</p>
+          <p className="font-bengali text-emerald-200 text-sm">{g.bn} 👋</p>
           <h1 className="text-2xl font-bold">{g.en}{shopName ? `, ${shopName}` : ""}</h1>
-          <p className="text-indigo-100/90 mt-1 text-sm">Here&apos;s what&apos;s happening at your shop today.</p>
+          <p className="text-emerald-100/90 mt-1 text-sm">Here&apos;s what&apos;s happening at your shop today.</p>
         </div>
         <div className="absolute bottom-0 left-0 right-0 h-1 flag-stripe" />
       </div>
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <StatCard label="Active Orders" value={String(summary.active_orders)} sub={`${urgentCount} urgent`} icon={ShoppingBag} color="bg-indigo-500" />
+        <StatCard label="Active Orders" value={String(summary.active_orders)} sub={`${urgentCount} urgent`} icon={ShoppingBag} color="bg-emerald-500" />
         <StatCard label="Ready to Pick" value={String(readyCount)} sub="notify them" icon={CheckCircle2} color="bg-green-500" />
         <StatCard label="Pending Balance" value={`৳${summary.pending_balance.toLocaleString()}`} sub="collect on delivery" icon={TrendingUp} color="bg-amber-500" />
-        <StatCard label="Total Revenue" value={`৳${summary.total_revenue.toLocaleString()}`} sub={`${summary.total_orders} orders`} icon={Users} color="bg-purple-500" />
+        <StatCard label="Total Revenue" value={`৳${summary.total_revenue.toLocaleString()}`} sub={`${summary.total_orders} orders`} icon={Users} color="bg-teal-500" />
       </div>
 
       {summary.overdue_count > 0 && (
@@ -94,7 +94,7 @@ export default function DashboardPage() {
       <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
         <div className="px-6 py-4 border-b border-gray-100 flex items-center justify-between">
           <h2 className="font-semibold text-gray-900">Recent Orders</h2>
-          <a href="/orders" className="text-sm text-indigo-600 font-medium hover:underline">View all</a>
+          <a href="/orders" className="text-sm text-emerald-600 font-medium hover:underline">View all</a>
         </div>
         {recentOrders.length === 0 ? (
           <p className="text-sm text-gray-400 text-center py-10">No orders yet.</p>
@@ -116,7 +116,7 @@ export default function DashboardPage() {
                 const isOverdue = now && order.stage !== "delivered" && new Date(order.due_date) < now;
                 return (
                   <tr key={order.id} className="hover:bg-gray-50 transition-colors">
-                    <td className="px-6 py-4 text-sm font-mono text-indigo-600">{order.id}</td>
+                    <td className="px-6 py-4 text-sm font-mono text-emerald-600">{order.id}</td>
                     <td className="px-6 py-4 text-sm font-medium text-gray-900">{order.customer_name}</td>
                     <td className="px-6 py-4 text-sm text-gray-600">{order.garment_type}</td>
                     <td className="px-6 py-4"><StageBadge stage={order.stage} /></td>
@@ -150,7 +150,7 @@ export default function DashboardPage() {
                     <span className="font-semibold text-gray-900">{count}</span>
                   </div>
                   <div className="h-1.5 bg-gray-100 rounded-full overflow-hidden">
-                    <div className="h-full bg-indigo-400 rounded-full" style={{ width: `${pct}%` }} />
+                    <div className="h-full bg-emerald-400 rounded-full" style={{ width: `${pct}%` }} />
                   </div>
                 </div>
               );
@@ -167,7 +167,7 @@ export default function DashboardPage() {
               {summary.top_customers.map(c => (
                 <div key={c.id} className="flex items-center justify-between">
                   <div className="flex items-center gap-2.5">
-                    <div className="w-7 h-7 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center text-xs font-bold">
+                    <div className="w-7 h-7 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-bold">
                       {c.name[0]}
                     </div>
                     <div>

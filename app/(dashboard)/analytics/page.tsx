@@ -42,10 +42,10 @@ export default function AnalyticsPage() {
 
       {/* Key metrics */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <MetricCard label="Total Revenue"    value={`৳${totalRevenue.toLocaleString()}`} change="+12%" icon={TrendingUp}  color="bg-indigo-500" />
+        <MetricCard label="Total Revenue"    value={`৳${totalRevenue.toLocaleString()}`} change="+12%" icon={TrendingUp}  color="bg-emerald-500" />
         <MetricCard label="Collected"        value={`৳${collected.toLocaleString()}`}    change="+8%"  icon={Package}      color="bg-green-500" />
         <MetricCard label="Pending Balance"  value={`৳${pending.toLocaleString()}`}      change=""     icon={ShoppingBag}  color="bg-amber-500" />
-        <MetricCard label="Total Customers"  value={String(MOCK_CUSTOMERS.length)}       change="+1"   icon={Users}        color="bg-purple-500" />
+        <MetricCard label="Total Customers"  value={String(MOCK_CUSTOMERS.length)}       change="+1"   icon={Users}        color="bg-teal-500" />
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -88,7 +88,7 @@ export default function AnalyticsPage() {
                       <span className="text-gray-500">{count}</span>
                     </div>
                     <div className="h-2 bg-gray-100 rounded-full overflow-hidden">
-                      <div className="h-full bg-indigo-400 rounded-full" style={{ width: `${pct}%` }} />
+                      <div className="h-full bg-emerald-400 rounded-full" style={{ width: `${pct}%` }} />
                     </div>
                   </div>
                 );
@@ -97,7 +97,7 @@ export default function AnalyticsPage() {
         </div>
 
         {/* Revenue summary */}
-        <div className="bg-gradient-to-br from-indigo-600 to-purple-700 rounded-2xl p-6 text-white shadow-sm">
+        <div className="bg-gradient-to-br from-emerald-600 to-teal-700 rounded-2xl p-6 text-white shadow-sm">
           <h2 className="font-semibold text-white/80 text-sm uppercase tracking-wide mb-4">Revenue Breakdown</h2>
           <div className="space-y-4">
             <div className="flex justify-between items-center border-b border-white/20 pb-3">
@@ -122,7 +122,7 @@ export default function AnalyticsPage() {
             {MOCK_CUSTOMERS.sort((a, b) => b.totalSpent - a.totalSpent).map((c, i) => (
               <div key={c.id} className="flex items-center gap-3">
                 <span className="w-6 text-center text-sm font-bold text-gray-400">#{i + 1}</span>
-                <div className="w-8 h-8 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center text-sm font-bold">
+                <div className="w-8 h-8 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-sm font-bold">
                   {c.name[0]}
                 </div>
                 <div className="flex-1">

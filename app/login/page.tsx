@@ -39,7 +39,7 @@ export default function LoginPage() {
   return (
     <div className="min-h-screen lg:grid lg:grid-cols-2">
       {/* Brand panel (desktop) */}
-      <div className="relative hidden lg:flex flex-col justify-between bg-gradient-to-br from-indigo-700 via-indigo-600 to-purple-700 text-white p-12 overflow-hidden">
+      <div className="relative hidden lg:flex flex-col justify-between bg-gradient-to-br from-emerald-700 via-emerald-600 to-teal-700 text-white p-12 overflow-hidden">
         <div className="absolute inset-0 motif-jamdani opacity-60" />
         <div className="absolute -top-20 -right-20 w-80 h-80 bg-white/10 rounded-full blur-3xl" />
         <div className="relative">
@@ -48,12 +48,12 @@ export default function LoginPage() {
               <Scissors className="w-5 h-5 text-white" />
             </div>
             <span className="text-2xl font-bold">Silaia</span>
-            <span className="font-bengali text-indigo-200">সিলাইয়া</span>
+            <span className="font-bengali text-emerald-200">সিলাইয়া</span>
           </Link>
         </div>
         <div className="relative">
           <h2 className="text-4xl font-bold leading-tight">The complete toolkit<br />for your tailoring shop.</h2>
-          <p className="font-bengali text-xl text-indigo-100 mt-3">আপনার দর্জি দোকানের সম্পূর্ণ সমাধান</p>
+          <p className="font-bengali text-xl text-emerald-100 mt-3">আপনার দর্জি দোকানের সম্পূর্ণ সমাধান</p>
           <ul className="mt-8 space-y-4">
             {[
               { icon: QrCode, en: "Measurement DNA Cards", bn: "মাপের কার্ড" },
@@ -66,22 +66,22 @@ export default function LoginPage() {
                 </span>
                 <span>
                   <span className="block font-semibold">{en}</span>
-                  <span className="block font-bengali text-sm text-indigo-200">{bn}</span>
+                  <span className="block font-bengali text-sm text-emerald-200">{bn}</span>
                 </span>
               </li>
             ))}
           </ul>
         </div>
-        <div className="relative text-sm text-indigo-200/80">Built for Bangladesh&apos;s tailoring shops 🇧🇩</div>
+        <div className="relative text-sm text-emerald-200/80">Built for Bangladesh&apos;s tailoring shops 🇧🇩</div>
       </div>
 
       {/* Form panel */}
-      <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-white to-purple-50 flex items-center justify-center p-4">
+      <div className="min-h-screen bg-gradient-to-br from-emerald-50 via-white to-teal-50 flex items-center justify-center p-4">
       <div className="w-full max-w-md">
         {/* Logo (mobile) */}
         <div className="text-center mb-8 lg:hidden">
           <Link href="/" className="inline-flex items-center gap-2.5 mb-3">
-            <div className="w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-xl bg-emerald-600 flex items-center justify-center">
               <Scissors className="w-5 h-5 text-white" />
             </div>
             <span className="text-2xl font-bold text-gray-900">Silaia</span>
@@ -122,7 +122,7 @@ export default function LoginPage() {
                   <input
                     required value={shopName} onChange={e => setShopName(e.target.value)}
                     placeholder="Dhaka Fashion House"
-                    className="w-full px-4 py-2.5 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    className="w-full px-4 py-2.5 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
                   />
                 </div>
                 <div>
@@ -130,7 +130,7 @@ export default function LoginPage() {
                   <input
                     required value={name} onChange={e => setName(e.target.value)}
                     placeholder="Rafiqul Islam"
-                    className="w-full px-4 py-2.5 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    className="w-full px-4 py-2.5 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
                   />
                 </div>
               </>
@@ -141,7 +141,7 @@ export default function LoginPage() {
               <input
                 type="email" required value={email} onChange={e => setEmail(e.target.value)}
                 placeholder="you@example.com"
-                className="w-full px-4 py-2.5 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full px-4 py-2.5 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
               />
             </div>
 
@@ -150,7 +150,7 @@ export default function LoginPage() {
               <input
                 type="password" required value={password} onChange={e => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full px-4 py-2.5 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full px-4 py-2.5 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
               />
             </div>
 
@@ -160,7 +160,7 @@ export default function LoginPage() {
 
             <button
               type="submit" disabled={loading}
-              className="w-full py-3 bg-indigo-600 text-white rounded-xl font-semibold text-sm hover:bg-indigo-700 transition-colors disabled:opacity-60 shadow-sm shadow-indigo-200"
+              className="w-full py-3 bg-emerald-600 text-white rounded-xl font-semibold text-sm hover:bg-emerald-700 transition-colors disabled:opacity-60 shadow-sm shadow-emerald-200"
             >
               {loading ? "Please wait…" : mode === "login" ? "Sign in" : "Create my shop"}
             </button>
@@ -171,7 +171,7 @@ export default function LoginPage() {
 
         <p className="text-center text-xs text-gray-400 mt-6">
           Built for Bangladeshi tailoring shops 🇧🇩
-          <Link href="/" className="block mt-1 text-indigo-500 hover:underline">← Back to home</Link>
+          <Link href="/" className="block mt-1 text-emerald-500 hover:underline">← Back to home</Link>
         </p>
       </div>
       </div>

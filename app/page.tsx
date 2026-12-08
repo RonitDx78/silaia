@@ -53,7 +53,7 @@ export default function Home() {
   if (isLoading || token) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-gray-50">
-        <Loader2 className="w-6 h-6 animate-spin text-indigo-500" />
+        <Loader2 className="w-6 h-6 animate-spin text-emerald-500" />
       </div>
     );
   }
@@ -64,7 +64,7 @@ export default function Home() {
       <header className="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-gray-100">
         <div className="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-indigo-600 flex items-center justify-center">
+            <div className="w-9 h-9 rounded-xl bg-emerald-600 flex items-center justify-center">
               <Scissors className="w-5 h-5 text-white" />
             </div>
             <span className="text-xl font-bold tracking-tight text-gray-900">Silaia</span>
@@ -74,7 +74,7 @@ export default function Home() {
             <Link href="/login" className="px-4 py-2 text-sm font-semibold text-gray-600 hover:text-gray-900 transition-colors">
               Sign in
             </Link>
-            <Link href="/login" className="px-4 py-2 text-sm font-semibold bg-indigo-600 text-white rounded-xl hover:bg-indigo-700 transition-colors shadow-sm">
+            <Link href="/login" className="px-4 py-2 text-sm font-semibold bg-emerald-600 text-white rounded-xl hover:bg-emerald-700 transition-colors shadow-sm">
               Start free
             </Link>
           </div>
@@ -82,10 +82,10 @@ export default function Home() {
       </header>
 
       {/* Hero */}
-      <section className="relative bg-gradient-to-br from-indigo-700 via-indigo-600 to-purple-700 text-white overflow-hidden">
+      <section className="relative bg-gradient-to-br from-emerald-700 via-emerald-600 to-teal-700 text-white overflow-hidden">
         <div className="absolute inset-0 motif-jamdani opacity-60" />
         <div className="absolute -top-24 -right-24 w-96 h-96 bg-white/10 rounded-full blur-3xl" />
-        <div className="absolute -bottom-32 -left-24 w-96 h-96 bg-fuchsia-500/20 rounded-full blur-3xl" />
+        <div className="absolute -bottom-32 -left-24 w-96 h-96 bg-teal-500/20 rounded-full blur-3xl" />
         <div className="relative max-w-6xl mx-auto px-5 pt-20 pb-24 text-center">
           <div className="inline-flex items-center gap-2 bg-white/15 backdrop-blur rounded-full px-4 py-1.5 text-sm font-medium mb-7 animate-float-up">
             <span className="w-2 h-2 rounded-full bg-emerald-300 animate-pulse" />
@@ -97,15 +97,15 @@ export default function Home() {
               like never before
             </span>
           </h1>
-          <p className="font-bengali text-xl sm:text-2xl text-indigo-100 mt-4 animate-float-up delay-2">
+          <p className="font-bengali text-xl sm:text-2xl text-emerald-100 mt-4 animate-float-up delay-2">
             আপনার দর্জি দোকানের সম্পূর্ণ সমাধান
           </p>
-          <p className="max-w-2xl mx-auto text-indigo-100/90 text-lg mt-6 animate-float-up delay-2">
+          <p className="max-w-2xl mx-auto text-emerald-100/90 text-lg mt-6 animate-float-up delay-2">
             Orders, measurements, fabric stock and customer updates — one simple app that
             keeps every stitch tracked, from the first cut to the final delivery.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mt-9 animate-float-up delay-3">
-            <Link href="/login" className="group inline-flex items-center gap-2 bg-white text-indigo-700 px-7 py-3.5 rounded-xl font-bold hover:bg-indigo-50 transition-colors shadow-lg">
+            <Link href="/login" className="group inline-flex items-center gap-2 bg-white text-emerald-700 px-7 py-3.5 rounded-xl font-bold hover:bg-emerald-50 transition-colors shadow-lg">
               Start free today
               <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
             </Link>
@@ -113,7 +113,7 @@ export default function Home() {
               See a live demo
             </Link>
           </div>
-          <p className="text-indigo-200/70 text-sm mt-5 animate-float-up delay-4">
+          <p className="text-emerald-200/70 text-sm mt-5 animate-float-up delay-4">
             No credit card · Free to get started · Set up in 5 minutes
           </p>
         </div>
@@ -132,7 +132,7 @@ export default function Home() {
             <div key={s.l}>
               <p className="text-3xl font-bold text-gray-900">{s.v}</p>
               <p className="text-sm text-gray-500 mt-1">{s.l}</p>
-              <p className="font-bengali text-xs text-indigo-500 mt-0.5">{s.bn}</p>
+              <p className="font-bengali text-xs text-emerald-500 mt-0.5">{s.bn}</p>
             </div>
           ))}
         </div>
@@ -141,7 +141,7 @@ export default function Home() {
       {/* Features */}
       <section className="max-w-6xl mx-auto px-5 py-20">
         <div className="text-center mb-14">
-          <p className="font-bengali text-indigo-600 font-semibold mb-2">যা যা পাবেন</p>
+          <p className="font-bengali text-emerald-600 font-semibold mb-2">যা যা পাবেন</p>
           <h2 className="text-3xl sm:text-4xl font-bold text-gray-900">Everything your shop needs</h2>
           <p className="text-gray-500 mt-3 max-w-xl mx-auto">
             Stop juggling khatas, phone calls and sticky notes. Silaia keeps your whole shop in one place.
@@ -150,11 +150,11 @@ export default function Home() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {FEATURES.map(({ icon: Icon, title, bn, desc }) => (
             <div key={title} className="group bg-white border border-gray-100 rounded-2xl p-6 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all">
-              <div className="w-12 h-12 rounded-xl bg-indigo-50 flex items-center justify-center mb-4 group-hover:bg-indigo-600 transition-colors">
-                <Icon className="w-6 h-6 text-indigo-600 group-hover:text-white transition-colors" />
+              <div className="w-12 h-12 rounded-xl bg-emerald-50 flex items-center justify-center mb-4 group-hover:bg-emerald-600 transition-colors">
+                <Icon className="w-6 h-6 text-emerald-600 group-hover:text-white transition-colors" />
               </div>
               <h3 className="font-bold text-gray-900">{title}</h3>
-              <p className="font-bengali text-sm text-indigo-500 mt-0.5">{bn}</p>
+              <p className="font-bengali text-sm text-emerald-500 mt-0.5">{bn}</p>
               <p className="text-sm text-gray-500 mt-2.5 leading-relaxed">{desc}</p>
             </div>
           ))}
@@ -165,7 +165,7 @@ export default function Home() {
       <section className="bg-gradient-to-b from-gray-50 to-white border-y border-gray-100">
         <div className="max-w-6xl mx-auto px-5 py-20">
           <div className="text-center mb-12">
-            <p className="font-bengali text-indigo-600 font-semibold mb-2">অর্ডারের ৭টি ধাপ</p>
+            <p className="font-bengali text-emerald-600 font-semibold mb-2">অর্ডারের ৭টি ধাপ</p>
             <h2 className="text-3xl sm:text-4xl font-bold text-gray-900">Track every order, stage by stage</h2>
             <p className="text-gray-500 mt-3">From the moment it&apos;s received to the day it&apos;s delivered.</p>
           </div>
@@ -174,7 +174,7 @@ export default function Home() {
               <div key={s.en} className="flex items-center gap-2 sm:gap-3">
                 <div className="bg-white border border-gray-200 rounded-xl px-4 py-3 text-center shadow-sm">
                   <p className="text-sm font-semibold text-gray-900">{s.en}</p>
-                  <p className="font-bengali text-xs text-indigo-500">{s.bn}</p>
+                  <p className="font-bengali text-xs text-emerald-500">{s.bn}</p>
                 </div>
                 {i < STAGES.length - 1 && <ArrowRight className="w-4 h-4 text-gray-300 shrink-0" />}
               </div>
@@ -193,7 +193,7 @@ export default function Home() {
             <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 leading-tight">
               Give every customer a <span className="text-gradient-brand">Measurement DNA Card</span>
             </h2>
-            <p className="font-bengali text-lg text-indigo-500 mt-2">গ্রাহকের মাপ আর কখনো হারাবে না</p>
+            <p className="font-bengali text-lg text-emerald-500 mt-2">গ্রাহকের মাপ আর কখনো হারাবে না</p>
             <p className="text-gray-500 mt-4 leading-relaxed">
               Print a beautiful card with your customer&apos;s full measurements and a QR code.
               They keep it in their wallet; you never lose a measurement again. Scan it next time
@@ -213,32 +213,32 @@ export default function Home() {
                 </li>
               ))}
             </ul>
-            <Link href="/login" className="inline-flex items-center gap-2 mt-8 bg-indigo-600 text-white px-6 py-3 rounded-xl font-semibold hover:bg-indigo-700 transition-colors">
+            <Link href="/login" className="inline-flex items-center gap-2 mt-8 bg-emerald-600 text-white px-6 py-3 rounded-xl font-semibold hover:bg-emerald-700 transition-colors">
               Try it free <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
 
           {/* Card mock */}
           <div className="relative">
-            <div className="absolute inset-0 bg-gradient-to-br from-indigo-200 to-purple-200 rounded-3xl blur-2xl opacity-50" />
+            <div className="absolute inset-0 bg-gradient-to-br from-emerald-200 to-teal-200 rounded-3xl blur-2xl opacity-50" />
             <div className="relative bg-white rounded-3xl border border-gray-100 shadow-2xl overflow-hidden rotate-1 hover:rotate-0 transition-transform">
-              <div className="bg-gradient-to-br from-indigo-600 to-purple-700 p-6 text-white relative overflow-hidden">
+              <div className="bg-gradient-to-br from-emerald-600 to-teal-700 p-6 text-white relative overflow-hidden">
                 <div className="absolute inset-0 motif-jamdani opacity-50 pointer-events-none" />
                 <div className="flex items-center justify-between relative">
                   <div className="flex items-center gap-2">
                     <Scissors className="w-5 h-5" />
                     <span className="font-bold text-lg">Silaia</span>
                   </div>
-                  <span className="text-[10px] font-semibold uppercase tracking-wide text-indigo-200">Measurement DNA Card</span>
+                  <span className="text-[10px] font-semibold uppercase tracking-wide text-emerald-200">Measurement DNA Card</span>
                 </div>
                 <h3 className="text-2xl font-bold mt-4 relative">Abdullah Al Mamun</h3>
-                <p className="text-indigo-200 text-sm relative">Dhaka Fashion House</p>
+                <p className="text-emerald-200 text-sm relative">Dhaka Fashion House</p>
               </div>
               <div className="p-6">
                 <div className="grid grid-cols-3 gap-2.5">
                   {[["38\"", "Chest"], ["31\"", "Waist"], ["39\"", "Hips"], ["17\"", "Shoulder"], ["25\"", "Sleeve"], ["29\"", "Length"]].map(([v, k]) => (
-                    <div key={k} className="bg-indigo-50 rounded-xl py-3 text-center">
-                      <p className="text-lg font-bold text-indigo-700">{v}</p>
+                    <div key={k} className="bg-emerald-50 rounded-xl py-3 text-center">
+                      <p className="text-lg font-bold text-emerald-700">{v}</p>
                       <p className="text-xs text-gray-500">{k}</p>
                     </div>
                   ))}
@@ -258,7 +258,7 @@ export default function Home() {
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             {/* Branch mock */}
             <div className="order-2 lg:order-1 relative">
-              <div className="absolute inset-0 bg-gradient-to-br from-emerald-200 to-indigo-200 rounded-3xl blur-2xl opacity-40" />
+              <div className="absolute inset-0 bg-gradient-to-br from-emerald-200 to-emerald-200 rounded-3xl blur-2xl opacity-40" />
               <div className="relative bg-white rounded-3xl border border-gray-100 shadow-xl p-5 space-y-3">
                 {[
                   { name: "Dhaka Fashion House", meta: "124 customers · 38 active orders", active: true },
@@ -267,9 +267,9 @@ export default function Home() {
                 ].map((b) => (
                   <div
                     key={b.name}
-                    className={`flex items-center gap-3 rounded-2xl border p-4 ${b.active ? "border-indigo-300 bg-indigo-50/60" : "border-gray-100"}`}
+                    className={`flex items-center gap-3 rounded-2xl border p-4 ${b.active ? "border-emerald-300 bg-emerald-50/60" : "border-gray-100"}`}
                   >
-                    <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${b.active ? "bg-gradient-to-br from-indigo-500 to-purple-600" : "bg-gray-100"}`}>
+                    <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${b.active ? "bg-gradient-to-br from-emerald-500 to-teal-600" : "bg-gray-100"}`}>
                       <Store className={`w-5 h-5 ${b.active ? "text-white" : "text-gray-400"}`} />
                     </div>
                     <div className="min-w-0 flex-1">
@@ -277,7 +277,7 @@ export default function Home() {
                       <p className="text-xs text-gray-500">{b.meta}</p>
                     </div>
                     {b.active && (
-                      <span className="text-[11px] font-semibold text-indigo-600 bg-white rounded-full px-2.5 py-1 border border-indigo-100">
+                      <span className="text-[11px] font-semibold text-emerald-600 bg-white rounded-full px-2.5 py-1 border border-emerald-100">
                         Active
                       </span>
                     )}
@@ -293,7 +293,7 @@ export default function Home() {
               <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 leading-tight">
                 One login for <span className="text-gradient-brand">all your shops</span>
               </h2>
-              <p className="font-bengali text-lg text-indigo-500 mt-2">একটি লগইনে সব দোকান</p>
+              <p className="font-bengali text-lg text-emerald-500 mt-2">একটি লগইনে সব দোকান</p>
               <p className="text-gray-500 mt-4 leading-relaxed">
                 Opening a second branch? Running shops in two cities? Add every store under one account
                 and switch between them in a tap. Each branch keeps its own customers, orders and stock —
@@ -313,7 +313,7 @@ export default function Home() {
                   </li>
                 ))}
               </ul>
-              <Link href="/login" className="inline-flex items-center gap-2 mt-8 bg-indigo-600 text-white px-6 py-3 rounded-xl font-semibold hover:bg-indigo-700 transition-colors">
+              <Link href="/login" className="inline-flex items-center gap-2 mt-8 bg-emerald-600 text-white px-6 py-3 rounded-xl font-semibold hover:bg-emerald-700 transition-colors">
                 Add your shops <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
@@ -324,7 +324,7 @@ export default function Home() {
       {/* Trust */}
       <section className="max-w-6xl mx-auto px-5 py-20">
         <div className="text-center mb-14">
-          <p className="font-bengali text-indigo-600 font-semibold mb-2">কেন সিলাইয়া বিশ্বাস করবেন</p>
+          <p className="font-bengali text-emerald-600 font-semibold mb-2">কেন সিলাইয়া বিশ্বাস করবেন</p>
           <h2 className="text-3xl sm:text-4xl font-bold text-gray-900">Built to be trusted</h2>
           <p className="text-gray-500 mt-3 max-w-xl mx-auto">
             Your shop runs on trust. So does Silaia — honest pricing, private data, and tools that
@@ -338,7 +338,7 @@ export default function Home() {
                 <Icon className="w-6 h-6 text-emerald-600" />
               </div>
               <h3 className="font-bold text-gray-900">{title}</h3>
-              <p className="font-bengali text-sm text-indigo-500 mt-0.5">{bn}</p>
+              <p className="font-bengali text-sm text-emerald-500 mt-0.5">{bn}</p>
               <p className="text-sm text-gray-500 mt-2.5 leading-relaxed">{desc}</p>
             </div>
           ))}
@@ -349,14 +349,14 @@ export default function Home() {
       <section className="bg-gray-50 border-y border-gray-100">
         <div className="max-w-3xl mx-auto px-5 py-20">
           <div className="text-center mb-12">
-            <p className="font-bengali text-indigo-600 font-semibold mb-2">সাধারণ প্রশ্ন</p>
+            <p className="font-bengali text-emerald-600 font-semibold mb-2">সাধারণ প্রশ্ন</p>
             <h2 className="text-3xl sm:text-4xl font-bold text-gray-900">Questions, answered</h2>
           </div>
           <div className="space-y-4">
             {FAQ.map((item) => (
               <div key={item.q} className="bg-white border border-gray-100 rounded-2xl p-6 shadow-sm">
                 <h3 className="font-bold text-gray-900">{item.q}</h3>
-                <p className="font-bengali text-sm text-indigo-500 mt-0.5">{item.bn}</p>
+                <p className="font-bengali text-sm text-emerald-500 mt-0.5">{item.bn}</p>
                 <p className="text-sm text-gray-500 mt-2.5 leading-relaxed">{item.a}</p>
               </div>
             ))}
@@ -365,15 +365,15 @@ export default function Home() {
       </section>
 
       {/* CTA */}
-      <section className="relative bg-gradient-to-br from-indigo-700 to-purple-700 text-white overflow-hidden">
+      <section className="relative bg-gradient-to-br from-emerald-700 to-teal-700 text-white overflow-hidden">
         <div className="absolute inset-0 motif-jamdani opacity-50" />
         <div className="relative max-w-4xl mx-auto px-5 py-20 text-center">
           <h2 className="text-3xl sm:text-5xl font-bold">Ready to grow your shop?</h2>
-          <p className="font-bengali text-xl text-indigo-100 mt-3">আজই বিনামূল্যে শুরু করুন</p>
-          <p className="text-indigo-100/90 mt-4 max-w-lg mx-auto">
+          <p className="font-bengali text-xl text-emerald-100 mt-3">আজই বিনামূল্যে শুরু করুন</p>
+          <p className="text-emerald-100/90 mt-4 max-w-lg mx-auto">
             Join the tailoring shops modernizing how they work. Set up your shop in five minutes.
           </p>
-          <Link href="/login" className="inline-flex items-center gap-2 mt-8 bg-white text-indigo-700 px-8 py-4 rounded-xl font-bold text-lg hover:bg-indigo-50 transition-colors shadow-lg animate-pulse-glow">
+          <Link href="/login" className="inline-flex items-center gap-2 mt-8 bg-white text-emerald-700 px-8 py-4 rounded-xl font-bold text-lg hover:bg-emerald-50 transition-colors shadow-lg animate-pulse-glow">
             Create your shop — free
             <ArrowRight className="w-5 h-5" />
           </Link>
@@ -385,7 +385,7 @@ export default function Home() {
       <footer className="bg-gray-900 text-gray-400">
         <div className="max-w-6xl mx-auto px-5 py-10 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center">
+            <div className="w-8 h-8 rounded-lg bg-emerald-600 flex items-center justify-center">
               <Scissors className="w-4 h-4 text-white" />
             </div>
             <span className="text-white font-bold">Silaia</span>

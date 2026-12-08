@@ -62,13 +62,13 @@ export function NewCustomerModal({ onClose, onCreated }: Props) {
               <label className="text-sm font-medium text-gray-700 mb-1 block">Full name *</label>
               <input required value={name} onChange={e => setName(e.target.value)}
                 placeholder="Rafiqul Islam"
-                className="w-full px-4 py-2.5 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                className="w-full px-4 py-2.5 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
             </div>
             <div className="col-span-2">
               <label className="text-sm font-medium text-gray-700 mb-1 block">Phone *</label>
               <input required value={phone} onChange={e => setPhone(e.target.value)}
                 placeholder="01711000000"
-                className="w-full px-4 py-2.5 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                className="w-full px-4 py-2.5 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
             </div>
           </div>
 
@@ -83,7 +83,7 @@ export function NewCustomerModal({ onClose, onCreated }: Props) {
                     value={measurements[key] ?? ""}
                     onChange={e => setMeasurement(key, e.target.value)}
                     placeholder="—"
-                    className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
                   />
                 </div>
               ))}
@@ -95,7 +95,7 @@ export function NewCustomerModal({ onClose, onCreated }: Props) {
             <textarea value={notes} onChange={e => setNotes(e.target.value)}
               placeholder="Prefers slim fit…"
               rows={2}
-              className="w-full px-4 py-2.5 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none" />
+              className="w-full px-4 py-2.5 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 resize-none" />
           </div>
 
           {error && <p className="text-sm text-red-600 bg-red-50 px-4 py-2.5 rounded-xl">{error}</p>}
@@ -106,7 +106,7 @@ export function NewCustomerModal({ onClose, onCreated }: Props) {
               Cancel
             </button>
             <button type="submit" disabled={loading}
-              className="flex-1 py-2.5 bg-indigo-600 text-white rounded-xl text-sm font-semibold hover:bg-indigo-700 disabled:opacity-60">
+              className="flex-1 py-2.5 bg-emerald-600 text-white rounded-xl text-sm font-semibold hover:bg-emerald-700 disabled:opacity-60">
               {loading ? "Saving…" : "Add Customer"}
             </button>
           </div>

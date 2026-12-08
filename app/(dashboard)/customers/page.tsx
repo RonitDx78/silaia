@@ -38,7 +38,7 @@ export default function CustomersPage() {
   if (loading) {
     return (
       <div className="flex items-center justify-center h-64">
-        <Loader2 className="w-6 h-6 animate-spin text-indigo-500" />
+        <Loader2 className="w-6 h-6 animate-spin text-emerald-500" />
       </div>
     );
   }
@@ -54,7 +54,7 @@ export default function CustomersPage() {
         </div>
         <button
           onClick={() => setShowModal(true)}
-          className="flex items-center gap-2 bg-indigo-600 text-white px-4 py-2.5 rounded-xl text-sm font-semibold hover:bg-indigo-700 transition-colors shadow-sm"
+          className="flex items-center gap-2 bg-emerald-600 text-white px-4 py-2.5 rounded-xl text-sm font-semibold hover:bg-emerald-700 transition-colors shadow-sm"
         >
           <Plus className="w-4 h-4" />
           Add Customer
@@ -65,7 +65,7 @@ export default function CustomersPage() {
         <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
         <input type="text" value={search} onChange={e => setSearch(e.target.value)}
           placeholder="Search by name or phone..."
-          className="w-full pl-10 pr-4 py-2.5 bg-white border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          className="w-full pl-10 pr-4 py-2.5 bg-white border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
         />
       </div>
 
@@ -80,7 +80,7 @@ export default function CustomersPage() {
           <div key={customer.id} className="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm hover:shadow-md transition-shadow">
             <div className="flex items-start justify-between mb-4">
               <div className="flex items-center gap-3">
-                <div className="w-11 h-11 rounded-full bg-gradient-to-br from-indigo-400 to-purple-500 text-white flex items-center justify-center text-lg font-bold">
+                <div className="w-11 h-11 rounded-full bg-gradient-to-br from-emerald-400 to-teal-500 text-white flex items-center justify-center text-lg font-bold">
                   {customer.name[0]}
                 </div>
                 <div>
@@ -94,7 +94,7 @@ export default function CustomersPage() {
               <button
                 onClick={() => handleDNACard(customer)}
                 disabled={generatingCard === customer.id}
-                className="flex items-center gap-1.5 text-xs text-indigo-600 font-semibold bg-indigo-50 px-2.5 py-1.5 rounded-lg hover:bg-indigo-100 transition-colors disabled:opacity-50"
+                className="flex items-center gap-1.5 text-xs text-emerald-600 font-semibold bg-emerald-50 px-2.5 py-1.5 rounded-lg hover:bg-emerald-100 transition-colors disabled:opacity-50"
               >
                 {generatingCard === customer.id
                   ? <Loader2 className="w-3 h-3 animate-spin" />
@@ -128,9 +128,9 @@ export default function CustomersPage() {
                 </div>
                 <div className="grid grid-cols-3 gap-2">
                   {Object.entries(customer.measurements).slice(0, 6).map(([key, val]) => (
-                    <div key={key} className="text-center bg-indigo-50 rounded-lg py-1.5">
+                    <div key={key} className="text-center bg-emerald-50 rounded-lg py-1.5">
                       <p className="text-xs text-gray-500 capitalize">{key}</p>
-                      <p className="text-sm font-bold text-indigo-700">{val}&quot;</p>
+                      <p className="text-sm font-bold text-emerald-700">{val}&quot;</p>
                     </div>
                   ))}
                 </div>

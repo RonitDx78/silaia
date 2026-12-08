@@ -16,8 +16,8 @@ export default function SettingsPage() {
       ].map(({ icon: Icon, title, desc }) => (
         <div key={title} className="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm flex items-center justify-between hover:shadow-md transition-shadow cursor-pointer">
           <div className="flex items-center gap-4">
-            <div className="w-10 h-10 rounded-xl bg-indigo-50 flex items-center justify-center">
-              <Icon className="w-5 h-5 text-indigo-600" />
+            <div className="w-10 h-10 rounded-xl bg-emerald-50 flex items-center justify-center">
+              <Icon className="w-5 h-5 text-emerald-600" />
             </div>
             <div>
               <p className="font-semibold text-gray-900">{title}</p>

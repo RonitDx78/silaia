@@ -87,9 +87,9 @@ export function ShopSwitcher() {
     <div className="relative" ref={ref}>
       <button
         onClick={toggle}
-        className="w-full flex items-center gap-2.5 rounded-xl border border-gray-200 px-3 py-2.5 text-left hover:border-indigo-300 hover:bg-indigo-50/40 transition-colors"
+        className="w-full flex items-center gap-2.5 rounded-xl border border-gray-200 px-3 py-2.5 text-left hover:border-emerald-300 hover:bg-emerald-50/40 transition-colors"
       >
-        <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center shrink-0">
+        <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center shrink-0">
           <Store className="w-4 h-4 text-white" />
         </div>
         <div className="min-w-0 flex-1">
@@ -120,7 +120,7 @@ export function ShopSwitcher() {
                 disabled={switchingId !== null}
                 className={cn(
                   "w-full flex items-center gap-2.5 px-3 py-2 text-left hover:bg-gray-50 transition-colors disabled:opacity-60",
-                  shop.is_active && "bg-indigo-50/60"
+                  shop.is_active && "bg-emerald-50/60"
                 )}
               >
                 <div className="min-w-0 flex-1">
@@ -130,9 +130,9 @@ export function ShopSwitcher() {
                   </p>
                 </div>
                 {switchingId === shop.id ? (
-                  <Loader2 className="w-4 h-4 text-indigo-500 animate-spin shrink-0" />
+                  <Loader2 className="w-4 h-4 text-emerald-500 animate-spin shrink-0" />
                 ) : shop.is_active ? (
-                  <Check className="w-4 h-4 text-indigo-600 shrink-0" />
+                  <Check className="w-4 h-4 text-emerald-600 shrink-0" />
                 ) : null}
               </button>
             ))}
@@ -144,10 +144,10 @@ export function ShopSwitcher() {
             {!adding ? (
               <button
                 onClick={() => setAdding(true)}
-                className="w-full flex items-center gap-2 px-2 py-2 rounded-lg text-sm font-medium text-indigo-600 hover:bg-indigo-50 transition-colors"
+                className="w-full flex items-center gap-2 px-2 py-2 rounded-lg text-sm font-medium text-emerald-600 hover:bg-emerald-50 transition-colors"
               >
                 <Plus className="w-4 h-4" /> Add a store
-                <span className="font-bengali text-xs text-indigo-300">নতুন দোকান</span>
+                <span className="font-bengali text-xs text-emerald-300">নতুন দোকান</span>
               </button>
             ) : (
               <form onSubmit={handleCreate} className="space-y-2 p-1">
@@ -156,19 +156,19 @@ export function ShopSwitcher() {
                   value={newName}
                   onChange={(e) => setNewName(e.target.value)}
                   placeholder="Store name"
-                  className="w-full rounded-lg border border-gray-200 px-2.5 py-1.5 text-sm focus:border-indigo-400 focus:outline-none"
+                  className="w-full rounded-lg border border-gray-200 px-2.5 py-1.5 text-sm focus:border-emerald-400 focus:outline-none"
                 />
                 <input
                   value={newAddress}
                   onChange={(e) => setNewAddress(e.target.value)}
                   placeholder="Address (optional)"
-                  className="w-full rounded-lg border border-gray-200 px-2.5 py-1.5 text-sm focus:border-indigo-400 focus:outline-none"
+                  className="w-full rounded-lg border border-gray-200 px-2.5 py-1.5 text-sm focus:border-emerald-400 focus:outline-none"
                 />
                 <div className="flex gap-2">
                   <button
                     type="submit"
                     disabled={creating || !newName.trim()}
-                    className="flex-1 flex items-center justify-center gap-1.5 rounded-lg bg-indigo-600 text-white text-sm font-medium py-1.5 hover:bg-indigo-700 transition-colors disabled:opacity-50"
+                    className="flex-1 flex items-center justify-center gap-1.5 rounded-lg bg-emerald-600 text-white text-sm font-medium py-1.5 hover:bg-emerald-700 transition-colors disabled:opacity-50"
                   >
                     {creating && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                     Create

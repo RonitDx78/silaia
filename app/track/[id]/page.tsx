@@ -28,7 +28,7 @@ function TrackPageInner() {
   if (loading) {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
-        <Loader2 className="w-6 h-6 animate-spin text-indigo-500" />
+        <Loader2 className="w-6 h-6 animate-spin text-emerald-500" />
       </div>
     );
   }
@@ -50,7 +50,7 @@ function TrackPageInner() {
   return (
     <div className="min-h-screen bg-gray-50 flex items-center justify-center p-4">
       <div className="bg-white rounded-3xl border border-gray-100 shadow-xl max-w-md w-full overflow-hidden">
-        <div className="bg-gradient-to-br from-indigo-600 to-purple-700 px-6 py-8 text-white relative overflow-hidden">
+        <div className="bg-gradient-to-br from-emerald-600 to-teal-700 px-6 py-8 text-white relative overflow-hidden">
           <div className="absolute inset-0 motif-jamdani opacity-50 pointer-events-none" />
           <div className="relative">
             {order.shop_name && (
@@ -63,12 +63,12 @@ function TrackPageInner() {
             )}
             <span className="text-sm font-mono opacity-80">{order.id}</span>
             <h1 className="text-2xl font-bold mt-1">{order.customer_name}</h1>
-            <p className="text-indigo-200 mt-1">{order.garment_type}</p>
+            <p className="text-emerald-200 mt-1">{order.garment_type}</p>
             <div className="mt-6 flex items-center gap-2">
               <span className={`stage-${order.stage} px-3 py-1 rounded-full text-sm font-semibold`}>
                 {STAGE_LABELS[order.stage]}
               </span>
-              <span className="font-bengali text-sm text-indigo-100">{STAGE_BN[order.stage]}</span>
+              <span className="font-bengali text-sm text-emerald-100">{STAGE_BN[order.stage]}</span>
             </div>
           </div>
         </div>
@@ -85,18 +85,18 @@ function TrackPageInner() {
               return (
                 <div key={stage} className="flex items-start gap-3">
                   <div className={`mt-0.5 w-6 h-6 rounded-full flex items-center justify-center shrink-0 ${
-                    done ? "bg-green-100" : active ? "bg-indigo-100" : "bg-gray-100"
+                    done ? "bg-green-100" : active ? "bg-emerald-100" : "bg-gray-100"
                   }`}>
                     {done
                       ? <CheckCircle2 className="w-4 h-4 text-green-600" />
                       : active
-                      ? <Clock className="w-4 h-4 text-indigo-600 animate-pulse" />
+                      ? <Clock className="w-4 h-4 text-emerald-600 animate-pulse" />
                       : <Circle className="w-4 h-4 text-gray-300" />
                     }
                   </div>
                   <div>
                     <p className={`text-sm font-semibold ${
-                      done ? "text-green-700" : active ? "text-indigo-700" : "text-gray-400"
+                      done ? "text-green-700" : active ? "text-emerald-700" : "text-gray-400"
                     }`}>
                       {STAGE_LABELS[stage]}
                       <span className="font-bengali font-normal text-gray-400 ml-1.5">{STAGE_BN[stage]}</span>
@@ -124,7 +124,7 @@ function TrackPageInner() {
             </p>
           </div>
           {order.shop_phone && (
-            <a href={`tel:${order.shop_phone}`} className="flex items-center gap-1.5 text-sm text-indigo-600 font-semibold bg-indigo-50 px-3 py-2 rounded-xl hover:bg-indigo-100 transition-colors">
+            <a href={`tel:${order.shop_phone}`} className="flex items-center gap-1.5 text-sm text-emerald-600 font-semibold bg-emerald-50 px-3 py-2 rounded-xl hover:bg-emerald-100 transition-colors">
               <Phone className="w-4 h-4" />
               Call Shop
             </a>
@@ -132,7 +132,7 @@ function TrackPageInner() {
         </div>
 
         <div className="text-center py-3 border-t border-gray-100">
-          <p className="text-xs text-gray-400">Tracked by <span className="font-semibold text-indigo-600">Silaia</span></p>
+          <p className="text-xs text-gray-400">Tracked by <span className="font-semibold text-emerald-600">Silaia</span></p>
         </div>
       </div>
     </div>
@@ -143,7 +143,7 @@ export default function TrackPage() {
   return (
     <Suspense fallback={
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
-        <Loader2 className="w-6 h-6 animate-spin text-indigo-500" />
+        <Loader2 className="w-6 h-6 animate-spin text-emerald-500" />
       </div>
     }>
       <TrackPageInner />

@@ -21,7 +21,7 @@ function CardPageInner() {
   if (loading) {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
-        <Loader2 className="w-6 h-6 animate-spin text-indigo-500" />
+        <Loader2 className="w-6 h-6 animate-spin text-emerald-500" />
       </div>
     );
   }
@@ -42,7 +42,7 @@ function CardPageInner() {
   return (
     <div className="min-h-screen bg-gray-50 flex items-center justify-center p-4">
       <div className="bg-white rounded-3xl border border-gray-100 shadow-xl max-w-md w-full overflow-hidden">
-        <div className="bg-gradient-to-br from-indigo-600 to-purple-700 px-6 py-7 text-white">
+        <div className="bg-gradient-to-br from-emerald-600 to-teal-700 px-6 py-7 text-white">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <div className="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center">
@@ -50,12 +50,12 @@ function CardPageInner() {
               </div>
               <span className="text-xl font-bold">Silaia</span>
             </div>
-            <span className="text-[11px] font-semibold uppercase tracking-wide text-indigo-200">
+            <span className="text-[11px] font-semibold uppercase tracking-wide text-emerald-200">
               Measurement DNA Card
             </span>
           </div>
           <h1 className="text-2xl font-bold mt-5">{card.name}</h1>
-          <p className="text-indigo-200 text-sm mt-0.5">{card.shop_name}</p>
+          <p className="text-emerald-200 text-sm mt-0.5">{card.shop_name}</p>
         </div>
 
         <div className="px-6 py-6">
@@ -69,8 +69,8 @@ function CardPageInner() {
           ) : (
             <div className="grid grid-cols-3 gap-2.5">
               {entries.map(([key, val]) => (
-                <div key={key} className="bg-indigo-50 rounded-xl py-3 text-center">
-                  <p className="text-lg font-bold text-indigo-700">{val}&quot;</p>
+                <div key={key} className="bg-emerald-50 rounded-xl py-3 text-center">
+                  <p className="text-lg font-bold text-emerald-700">{val}&quot;</p>
                   <p className="text-xs text-gray-500 capitalize mt-0.5">{key}</p>
                 </div>
               ))}
@@ -93,7 +93,7 @@ function CardPageInner() {
 
         <div className="text-center py-3 border-t border-gray-100">
           <p className="text-xs text-gray-400">
-            Every stitch. Tracked by <span className="font-semibold text-indigo-600">Silaia</span>
+            Every stitch. Tracked by <span className="font-semibold text-emerald-600">Silaia</span>
           </p>
         </div>
       </div>
@@ -105,7 +105,7 @@ export default function CardPage() {
   return (
     <Suspense fallback={
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
-        <Loader2 className="w-6 h-6 animate-spin text-indigo-500" />
+        <Loader2 className="w-6 h-6 animate-spin text-emerald-500" />
       </div>
     }>
       <CardPageInner />

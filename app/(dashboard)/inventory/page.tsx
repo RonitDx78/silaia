@@ -16,7 +16,7 @@ export default function InventoryPage() {
           <h1 className="text-2xl font-bold text-gray-900">Fabric Inventory</h1>
           <p className="text-gray-500 mt-0.5">{FABRICS.length} fabrics · {FABRICS.filter(f => f.low).length} low stock</p>
         </div>
-        <button className="flex items-center gap-2 bg-indigo-600 text-white px-4 py-2.5 rounded-xl text-sm font-semibold hover:bg-indigo-700 transition-colors shadow-sm">
+        <button className="flex items-center gap-2 bg-emerald-600 text-white px-4 py-2.5 rounded-xl text-sm font-semibold hover:bg-emerald-700 transition-colors shadow-sm">
           <Plus className="w-4 h-4" />
           Add Fabric
         </button>

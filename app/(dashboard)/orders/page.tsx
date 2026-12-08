@@ -16,7 +16,7 @@ function StageProgressBar({ current }: { current: string }) {
     <div className="flex items-center gap-0.5">
       {STAGE_ORDER_LOCAL.slice(0, -1).map((stage, i) => (
         <div key={stage}
-          className={`h-1 flex-1 rounded-full transition-colors ${i <= idx ? "bg-indigo-500" : "bg-gray-200"}`}
+          className={`h-1 flex-1 rounded-full transition-colors ${i <= idx ? "bg-emerald-500" : "bg-gray-200"}`}
         />
       ))}
     </div>
@@ -74,7 +74,7 @@ export default function OrdersPage() {
   if (loading) {
     return (
       <div className="flex items-center justify-center h-64">
-        <Loader2 className="w-6 h-6 animate-spin text-indigo-500" />
+        <Loader2 className="w-6 h-6 animate-spin text-emerald-500" />
       </div>
     );
   }
@@ -92,7 +92,7 @@ export default function OrdersPage() {
         </div>
         <button
           onClick={() => setShowModal(true)}
-          className="flex items-center gap-2 bg-indigo-600 text-white px-4 py-2.5 rounded-xl text-sm font-semibold hover:bg-indigo-700 transition-colors shadow-sm"
+          className="flex items-center gap-2 bg-emerald-600 text-white px-4 py-2.5 rounded-xl text-sm font-semibold hover:bg-emerald-700 transition-colors shadow-sm"
         >
           <Plus className="w-4 h-4" />
           New Order
@@ -106,8 +106,8 @@ export default function OrdersPage() {
             onClick={() => setStageFilter(s)}
             className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors ${
               stageFilter === s
-                ? "bg-indigo-600 text-white"
-                : "bg-white text-gray-600 border border-gray-200 hover:border-indigo-300"
+                ? "bg-emerald-600 text-white"
+                : "bg-white text-gray-600 border border-gray-200 hover:border-emerald-300"
             }`}
           >
             {s === "all" ? "All Orders" : STAGE_LABELS_LOCAL[s]}
@@ -140,7 +140,7 @@ export default function OrdersPage() {
               <div className="flex items-start justify-between mb-4">
                 <div>
                   <div className="flex items-center gap-2 mb-1">
-                    <span className="text-sm font-mono text-indigo-600 font-semibold">{order.id}</span>
+                    <span className="text-sm font-mono text-emerald-600 font-semibold">{order.id}</span>
                     <StageBadge stage={order.stage} />
                     <PriorityBadge priority={order.priority} />
                     {isOverdue && (
@@ -191,7 +191,7 @@ export default function OrdersPage() {
                   {order.stage !== "delivered" && (
                     <button
                       onClick={() => handleStageUpdate(order.id, order.stage)}
-                      className="flex items-center gap-1.5 text-xs text-indigo-600 bg-indigo-50 px-3 py-1.5 rounded-lg hover:bg-indigo-100 transition-colors font-semibold"
+                      className="flex items-center gap-1.5 text-xs text-emerald-600 bg-emerald-50 px-3 py-1.5 rounded-lg hover:bg-emerald-100 transition-colors font-semibold"
                     >
                       Next Stage
                       <ArrowRight className="w-3 h-3" />
